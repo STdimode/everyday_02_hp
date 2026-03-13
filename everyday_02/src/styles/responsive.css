@@ -1,0 +1,283 @@
+/* ════════════════════════════════════════════════════════════
+   반응형 레이아웃  ·  CSS-only (HTML 구조 변경 없음)
+   Tablet  : max-width 1024px
+   Mobile  : max-width  768px
+   S-Mobile: max-width  480px
+   ════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────
+   NAVBAR
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .navbar-inner {
+    padding: 12px 18px !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   HERO SECTION — 스크롤 트랙 높이 단축 (모바일에서 지나치게 길어지는 것 방지)
+   십자가 모양 자체는 JS에서 viewport 종횡비에 따라 동적 계산됨
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-scroll-wrapper {
+    height: 260vh !important;
+  }
+}
+@media (max-width: 768px) {
+  .hero-scroll-wrapper {
+    height: 220vh !important;
+  }
+}
+@media (max-width: 480px) {
+  .hero-scroll-wrapper {
+    height: 200vh !important;
+  }
+}
+
+/* 텍스트 위치 — 태블릿 */
+@media (max-width: 1024px) {
+  .hero-text-left {
+    left: 6% !important;
+    top: 16% !important;
+  }
+  .hero-text-right {
+    left: 57% !important;
+    top: 46% !important;
+  }
+}
+
+/* 텍스트 위치 — 모바일: 십자가가 세로로 압축되므로 좌우 여백에 배치 */
+@media (max-width: 768px) {
+  .hero-text-left {
+    left: 5% !important;
+    top: auto !important;
+    /* 뷰포트 중앙 기준 십자가 수평 팔 위쪽 */
+    bottom: 56% !important;
+  }
+  .hero-text-right {
+    left: auto !important;
+    right: 5% !important;
+    top: auto !important;
+    /* 뷰포트 중앙 기준 십자가 수평 팔 아래쪽 */
+    bottom: 42% !important;
+    text-align: right;
+  }
+  .hero-text-left p,
+  .hero-text-right p {
+    font-size: clamp(1.82rem, 6.83vw, 5.85rem) !important;
+  }
+}
+@media (max-width: 480px) {
+  .hero-text-left {
+    bottom: 58% !important;
+  }
+  .hero-text-right {
+    bottom: 44% !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   EVERYDAY SECTION — 스크롤 트랙 높이 + 자막 폰트
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .everyday-scroll-wrapper {
+    height: 100vh !important;
+  }
+  .everyday-subtitle-p {
+    font-size: 1.5rem !important;
+  }
+}
+@media (max-width: 768px) {
+  .everyday-scroll-wrapper {
+    height: 100vh !important;
+  }
+
+  /* 1. 타이틀을 위로 올림 (42% → 20%) */
+  .everyday-title-wrap {
+    top: 34% !important;
+    left: 5% !important;
+    right: auto !important;
+  }
+
+  /* 2. 서브타이틀: 타이틀 아래, 좌측 정렬 */
+  .everyday-subtitle-wrap {
+    top: 41% !important;
+    left: 5% !important;
+    right: auto !important;
+  }
+  .everyday-subtitle-p {
+    font-size: 1.125rem !important;  /* 18px */
+    line-height: 1.7 !important;
+  }
+
+  /* 3. 퀵메뉴: 서브타이틀 아래, 좌측 정렬 세로 1열 */
+  .everyday-quick-menu {
+    top: 60% !important;
+    left: 5% !important;
+    right: auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1.6rem !important;
+  }
+  /* 각 아이템: 아이콘+라벨 가로 배치, 좌측 정렬 */
+  .everyday-quick-menu a {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .everyday-quick-menu a span {
+    font-size: 1.125rem !important;  /* 18px */
+    white-space: nowrap;
+    color: #1a2b6b !important;
+  }
+  .everyday-quick-menu a svg {
+    width: 28px !important;
+    height: 28px !important;
+    flex-shrink: 0;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   APPLICATION SECTION  (5열 → 태블릿 3열 → 모바일 2열)
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .app-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+@media (max-width: 640px) {
+  .app-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .app-card-inner {
+    height: 180px !important;
+  }
+}
+@media (max-width: 400px) {
+  .app-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   SERMON SECTION — 스크롤 트랙 + 2열→1열
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .sermon-scroll-wrapper {
+    height: 320vh !important;
+  }
+}
+@media (max-width: 768px) {
+  .sermon-scroll-wrapper {
+    height: 260vh !important;
+  }
+  .sermon-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.6rem !important;
+    overflow-y: auto;
+    max-height: 82vh;
+  }
+  .sermon-content-group {
+    gap: 1rem !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   MEDIA NOTICE — 카드 시각 축소 (scale) + 공간 보정
+   CARD_H=473, track height = 473+60 = 533px
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .media-carousel-scale {
+    transform: scale(0.88);
+    transform-origin: center top;
+    margin-bottom: -64px; /* (1-0.88)*533 ≈ 64px */
+  }
+}
+@media (max-width: 1024px) {
+  .media-carousel-scale {
+    transform: scale(0.72);
+    transform-origin: center top;
+    margin-bottom: -149px; /* (1-0.72)*533 ≈ 149px */
+  }
+}
+@media (max-width: 768px) {
+  .media-carousel-scale {
+    transform: scale(0.50);
+    transform-origin: center top;
+    margin-bottom: -267px; /* (1-0.50)*533 ≈ 267px */
+  }
+  .media-arrow {
+    display: none !important;
+  }
+}
+@media (max-width: 480px) {
+  .media-carousel-scale {
+    transform: scale(0.38);
+    transform-origin: center top;
+    margin-bottom: -330px; /* (1-0.38)*533 ≈ 330px */
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   NEXT GENERATION SECTION
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .nextgen-sticky {
+    padding-top: 4.5rem !important;
+    padding-bottom: 1.2rem !important;
+  }
+  .nextgen-header {
+    margin-bottom: 1.8rem !important;
+  }
+  .nextgen-track {
+    gap: 40px !important;
+    padding: 0 4% !important;
+  }
+}
+@media (max-width: 768px) {
+  .nextgen-sticky {
+    padding-top: 4rem !important;
+    padding-bottom: 0.6rem !important;
+  }
+  .nextgen-header {
+    margin-bottom: 1rem !important;
+  }
+  .nextgen-track {
+    gap: 20px !important;
+    padding: 0 3% !important;
+  }
+  .nextgen-progress {
+    margin-top: 0.8rem !important;
+    padding: 0 4% !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   NEW FAMILY SECTION
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .newfamily-scroll-wrapper {
+    height: 170vh !important;
+  }
+}
+@media (max-width: 768px) {
+  .newfamily-scroll-wrapper {
+    height: 150vh !important;
+  }
+  .newfamily-text {
+    padding: 0 1rem !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   FOOTER (BelowFold)
+   ────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .footer-inner {
+    flex-direction: column !important;
+    gap: 2.5rem !important;
+  }
+  .footer-links-wrap {
+    gap: 2.5rem !important;
+  }
+}
