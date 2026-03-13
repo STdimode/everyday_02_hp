@@ -86,31 +86,72 @@ function initNavbar() {
 }
 
 function initCustomCursor() {
-    const dot = document.querySelector('.custom-cursor-dot');
-    const circle = document.querySelector('.custom-cursor-circle');
-    if (!dot || !circle) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
 
-    let mouseX = 0, mouseY = 0;
-    let dotX = 0, dotY = 0;
-    let circleX = 0, circleY = 0;
+    const wrap = document.getElementById('custom-cursor');
+    const svg = document.getElementById('custom-cursor-svg');
+    if (!wrap || !svg) return;
 
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-    });
+    let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
+    let cx = tx, cy = ty;
+    let rot = 0;
+    let raf = 0;
+    let targetOpacity = 1;
+    let currentOpacity = 1;
 
-    const loop = () => {
-        dotX += (mouseX - dotX) * 0.3;
-        dotY += (mouseY - dotY) * 0.3;
-        circleX += (mouseX - circleX) * 0.15;
-        circleY += (mouseY - circleY) * 0.15;
+    const checkZone = () => {
+        // Method 1: pointer-based (works for normal elements)
+        const el = document.elementFromPoint(tx, ty);
+        const inDefaultByPointer = !!(el && el.closest('[data-default-cursor="true"]'));
 
-        dot.style.transform = `translate(${dotX}px, ${dotY}px) translate(-50%, -50%)`;
-        circle.style.transform = `translate(${circleX}px, ${circleY}px) translate(-50%, -50%)`;
+        // Method 2: rect-based (catches overflow:hidden / absolute-stacked zones)
+        const zones = document.querySelectorAll('[data-default-cursor="true"]');
+        const inDefaultByRect = Array.from(zones).some(zone => {
+            const r = zone.getBoundingClientRect();
+            return tx >= r.left && tx <= r.right && ty >= r.top && ty <= r.bottom;
+        });
 
-        requestAnimationFrame(loop);
+        const inDefaultZone = inDefaultByPointer || inDefaultByRect;
+        if (inDefaultZone) {
+            targetOpacity = 0;
+            document.documentElement.style.cursor = 'auto';
+        } else {
+            targetOpacity = 1;
+            document.documentElement.style.cursor = 'none';
+        }
     };
-    requestAnimationFrame(loop);
+
+    const onMove = (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        checkZone();
+    };
+
+    const onScroll = () => {
+        checkZone();
+    };
+
+    const tick = () => {
+        cx += (tx - cx) * 0.1;
+        cy += (ty - cy) * 0.1;
+        rot += 0.59;
+
+        // Smooth opacity lerp (speed: fast-in, normal-out)
+        const speed = targetOpacity === 0 ? 0.08 : 0.06;
+        currentOpacity += (targetOpacity - currentOpacity) * speed;
+
+        wrap.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
+        wrap.style.opacity = currentOpacity.toFixed(3);
+
+        svg.style.transform = `rotate(${rot.toFixed(1)}deg)`;
+
+        raf = requestAnimationFrame(tick);
+    };
+
+    document.documentElement.style.cursor = 'none';
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    raf = requestAnimationFrame(tick);
 }
 
 /* --------------------------------------------------------------------------

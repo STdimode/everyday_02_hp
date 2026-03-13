@@ -342,34 +342,6 @@ body {
 .mega-item-link:hover .mega-label { color: #1a3a6b !important; }
 .mega-item-link:hover .mega-sub { color: #7a93b8 !important; }
 
-/* Custom Cursor */
-.custom-cursor {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  mix-blend-mode: difference;
-}
-.custom-cursor-dot {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  background: white;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  will-change: transform;
-}
-.custom-cursor-circle {
-  position: absolute;
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: width 0.3s, height 0.3s, border-color 0.3s;
-  will-change: transform;
-}
-
 /* Hero Section */
 .hero-scroll-wrapper {
   position: relative;

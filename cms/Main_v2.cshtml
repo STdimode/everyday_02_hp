@@ -9,9 +9,23 @@
 
 <div class="cms-content-root" style="width: 100%; min-height: 100vh;">
   <!-- Custom Cursor -->
-  <div class="custom-cursor" id="custom-cursor">
-    <div class="custom-cursor-dot"></div>
-    <div class="custom-cursor-circle"></div>
+  <div class="custom-cursor" id="custom-cursor" style="position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99999; will-change: transform;">
+    <!-- Center dot -->
+    <div style="position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #111; transform: translate(-50%, -50%);"></div>
+
+    <!-- Rotating text ring -->
+    <div style="position: absolute; transform: translate(-55px, -55px);">
+      <svg id="custom-cursor-svg" width="110" height="110" viewBox="0 0 110 110" style="display: block; transform-origin: center; will-change: transform;">
+        <defs>
+          <path id="everydayCursorPath" d="M55,55 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
+        </defs>
+        <text style="font-size: 8.8px; font-family: var(--font-main); font-weight: 700; letter-spacing: 2.8px; fill: #111;">
+          <textPath href="#everydayCursorPath">
+            WELCOME TO EVERYDAY CHURCH •&nbsp;
+          </textPath>
+        </text>
+      </svg>
+    </div>
   </div>
 
   <!-- Navbar -->
