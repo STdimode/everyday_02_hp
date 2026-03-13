@@ -1,0 +1,825 @@
+@{
+    string layoutPath = "/UserData/everyday/Layouts/everyday_Layout";
+    string cssFile = layoutPath + "/Contents/Main_v2.css";
+    string jsFile = layoutPath + "/Scripts/Main_v2.js";
+    // 로컬 전환용 주석 (필요 시 해제)
+    // string localFontCss = layoutPath + "/Contents/fonts.css";
+}
+<link rel="stylesheet" href="@cssFile" />
+
+<div class="cms-content-root" style="width: 100%; min-height: 100vh;">
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="custom-cursor" style="position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99999; will-change: transform;">
+    <!-- Center dot -->
+    <div style="position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #111; transform: translate(-50%, -50%);"></div>
+
+    <!-- Rotating text ring -->
+    <div style="position: absolute; transform: translate(-55px, -55px);">
+      <svg id="custom-cursor-svg" width="110" height="110" viewBox="0 0 110 110" style="display: block; transform-origin: center; will-change: transform;">
+        <defs>
+          <path id="everydayCursorPath" d="M55,55 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
+        </defs>
+        <text style="font-size: 8.8px; font-family: var(--font-main); font-weight: 700; letter-spacing: 2.8px; fill: #111;">
+          <textPath href="#everydayCursorPath">
+            WELCOME TO EVERYDAY CHURCH •&nbsp;
+          </textPath>
+        </text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <!-- Logo -->
+      <a href="#" class="navbar-logo">
+        <img src="/UserData/everyday/Layouts/everyday_Layout/images/9317c0c322948041665fb1bc98100c5ae96c258b.png" alt="Church Everyday Logo" id="navbar-logo-img" />
+      </a>
+
+      <!-- Desktop GNB -->
+      <div class="navbar-desktop-gnb">
+        <a href="#" class="gnb-item" data-id="about">ABOUT</a>
+        <a href="#" class="gnb-item" data-id="media">MEDIA</a>
+        <a href="#" class="gnb-item" data-id="discipleship">DISCIPLESHIP</a>
+        <a href="#" class="gnb-item" data-id="nextgen">NEXT GENERATION</a>
+        <a href="#" class="gnb-item gnb-item-sm" data-id="gracelife">Gracelife(EM)</a>
+        <a href="#" class="gnb-item" data-id="mission">MISSION</a>
+        <a href="#" class="gnb-item" data-id="give">GIVE</a>
+        <a href="#" class="gnb-item" data-id="connect">CONNECT</a>
+      </div>
+
+      <!-- Right -->
+      <div class="navbar-right">
+        <!-- WATCH LIVE button -->
+        <a href="#" class="navbar-watch-live">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+          <span>WATCH LIVE</span>
+        </a>
+        <div class="navbar-divider"></div>
+        <div class="navbar-auth">
+          <a href="#" class="auth-link">Login</a>
+          <span class="auth-sep">|</span>
+          <a href="#" class="auth-link">Join</a>
+        </div>
+        <button class="navbar-menu-btn" id="navbar-menu-btn" aria-label="Open menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mega Menu -->
+    <div class="mega-menu" id="mega-menu" style="display: none;">
+      <div class="mega-menu-inner">
+        <!-- ABOUT -->
+        <div class="mega-col" style="padding-left: 0; border-right: 1px solid rgba(0,0,0,0.07);">
+          <div class="mega-col-header">ABOUT</div>
+          <a href="#" class="mega-item-link"><span class="mega-label">비전과 사명</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">교역자/STAFF</span></a>
+        </div>
+        <!-- MEDIA -->
+        <div class="mega-col" style="padding: 0 1.25rem; border-right: 1px solid rgba(0,0,0,0.07);">
+          <div class="mega-col-header">MEDIA</div>
+          <a href="#" class="mega-item-link"><span class="mega-label">설교</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">찬양</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">영상광고</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">특별집회</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">갤러리</span></a>
+        </div>
+        <!-- DISCIPLESHIP -->
+        <div class="mega-col" style="padding: 0 1.25rem; border-right: 1px solid rgba(0,0,0,0.07);">
+          <div class="mega-col-header">DISCIPLESHIP</div>
+          <a href="#" class="mega-item-link"><span class="mega-label">새가족양육</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">코스별양육</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">심대양육</span></a>
+        </div>
+        <!-- NEXT GENERATION -->
+        <div class="mega-col" style="padding: 0 1.25rem; border-right: 1px solid rgba(0,0,0,0.07);">
+          <div class="mega-col-header">NEXT GENERATION</div>
+          <a href="#" class="mega-item-link"><span class="mega-label">아가방</span><span class="mega-sub">Infant</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">영아부</span><span class="mega-sub">Toddler</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">유아부</span><span class="mega-sub">Preschool</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">유치부</span><span class="mega-sub">Kindergarten</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">KIDZ1</span><span class="mega-sub">1st–3rd</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">KIDZ2</span><span class="mega-sub">4th–6th</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">Awana</span><span class="mega-sub">30mo–6th grade</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">ROOTS</span><span class="mega-sub">7th–Youth</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">CEYA 한어청년부</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">KARDIA 영어청년부</span></a>
+        </div>
+        <!-- Gracelife(EM) -->
+        <div class="mega-col" style="padding: 0 1.25rem; border-right: 1px solid rgba(0,0,0,0.07);">
+          <div class="mega-col-header">Gracelife(EM)</div>
+          <a href="#" class="mega-item-link" style="display: flex; align-items: center; gap: 5px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            <span class="mega-label">바로가기</span>
+          </a>
+        </div>
+        <!-- MISSION -->
+        <div class="mega-col" style="padding: 0 1.25rem; border-right: 1px solid rgba(0,0,0,0.07);">
+          <div class="mega-col-header">MISSION</div>
+          <a href="#" class="mega-item-link"><span class="mega-label">소개</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">선교사 및 단체</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">선교소식</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">단기선교헌원</span></a>
+        </div>
+        <!-- GIVE -->
+        <div class="mega-col" style="padding: 0 1.25rem; border-right: 1px solid rgba(0,0,0,0.07);">
+          <div class="mega-col-header">GIVE</div>
+          <a href="#" class="mega-item-link">
+            <span class="mega-label">온라인헌금</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-left: 1px;"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+          <a href="#" class="mega-item-link"><span class="mega-label">헌금내역신청</span></a>
+        </div>
+        <!-- CONNECT -->
+        <div class="mega-col" style="padding: 0 1.25rem; border-right: 1px solid rgba(0,0,0,0.07);">
+          <div class="mega-col-header">CONNECT</div>
+          <div class="mega-sub-header">신청</div>
+          <a href="#" class="mega-item-link"><span class="mega-label">새가족신청</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">구역예배신청</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">교육부서신청</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">사역부서(부속기관)신청</span></a>
+          <a href="#" class="mega-item-link">
+            <span class="mega-label">한글학교</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-left: 1px;"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+          <a href="#" class="mega-item-link">
+            <span class="mega-label">시니어칼리지</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-left: 1px;"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+          <a href="#" class="mega-item-link"><span class="mega-label">중보기도신청</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">온라인주보</span></a>
+          <a href="#" class="mega-item-link"><span class="mega-label">예배시간/오시는 길</span></a>
+        </div>
+        <!-- WATCH LIVE -->
+        <div class="mega-col" style="padding-right: 0; border-right: none;">
+          <div class="mega-col-header">WATCH LIVE</div>
+          <a href="#" class="mega-item-link" style="display: flex; align-items: center; gap: 5px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FF0000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            <span class="mega-label" style="color: #FF0000; font-weight: 600;">바로가기</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer (Initially Hidden) -->
+    <div class="mobile-drawer" id="mobile-drawer" style="display: none;">
+        <!-- ... Mobile menu DOM structure ... -->
+        <!-- This is a placeholder; I'll append the full mobile drawer logic if needed, but the main DOM is captured. -->
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero-scroll-wrapper" id="hero-wrap" style="height: 320vh;">
+    <div class="hero-sticky">
+      <!-- Pure white base -->
+      <div class="hero-bg-white" style="background: #ffffff;"></div>
+
+      <!-- Image inside cross clip -->
+      <div class="hero-clip" id="hero-clip" style="will-change: clip-path;">
+        <img
+          src="/UserData/everyday/Layouts/everyday_Layout/images/de28a8e5bb7a247aae6caa0940eba570f516171e.png"
+          alt="Worship"
+          class="hero-img"
+          id="hero-img"
+          style="transform: scale(1.06) translateY(0%); transition: transform 0.04s linear;"
+        />
+        <div class="hero-overlay" id="hero-overlay"></div>
+      </div>
+
+      <!-- "WELCOME TO" -->
+      <div class="hero-text-left" id="hero-text-left" style="top: 20%; left: 17%; transform: translateX(0); color: rgb(10,10,10); will-change: transform;">
+        <p style="font-family: var(--font-main); font-size: clamp(1.4rem, 5.25vw, 4.5rem); font-weight: 700; line-height: 0.9; letter-spacing: 0.04em;">
+          WELCOME<br />TO
+        </p>
+      </div>
+
+      <!-- "EVERYDAY CHURCH" -->
+      <div class="hero-text-right" id="hero-text-right" style="top: 47%; left: 60%; transform: translateX(0); color: rgb(10,10,10); will-change: transform;">
+        <p style="font-family: var(--font-main); font-size: clamp(1.4rem, 5.25vw, 4.5rem); font-weight: 700; line-height: 0.9; letter-spacing: 0.04em;">
+          EVERYDAY<br />CHURCH
+        </p>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="hero-hint" id="hero-hint" style="opacity: 1; bottom: 1.25rem;">
+        <span id="hero-hint-text" style="font-family: var(--font-main); font-size: 0.52rem; letter-spacing: 0.24em; color: rgb(130,130,130); font-weight: 700;">
+          SCROLL
+        </span>
+        <div id="hero-hint-line" style="width: 1px; height: 2.5rem; background: rgb(130,130,130); animation: pulse 1.8s ease-in-out infinite;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Everyday Section -->
+  <div class="everyday-scroll-wrapper" id="everyday-wrap" style="height: 160vh;">
+    <div class="everyday-sticky" style="background: #ffffff;">
+      <!-- Title -->
+      <div class="everyday-title-wrap" id="everyday-title" style="position: absolute; top: 42%; white-space: nowrap; will-change: transform;">
+        <h2 style="font-family: var(--font-main); font-size: clamp(3rem, 8vw, 6.67rem); font-weight: 900; letter-spacing: -0.02em; color: #0a0a0a; margin: 0; line-height: 1;">
+          Everyday,
+        </h2>
+      </div>
+
+      <!-- Subtitle -->
+      <div class="everyday-subtitle-wrap" id="everyday-sub" style="position: absolute; top: 58%; opacity: 0; transform: translateY(14px); will-change: opacity, transform; transition: opacity 0.4s ease, transform 0.4s ease;">
+        <p class="everyday-subtitle-p" style="font-family: var(--font-main); font-size: 2rem; font-weight: 700; color: #111; line-height: 1.65; margin: 0;">
+          하나님을 찬양하고<br />예배하는 믿음의 공동체
+        </p>
+      </div>
+
+      <!-- Quick menu -->
+      <div class="everyday-quick-menu" id="everyday-menu" style="position: absolute; top: 44%; opacity: 0; transform: translateY(10px); display: flex; gap: clamp(2rem, 5vw, 4.5rem); align-items: flex-start; will-change: opacity, transform; transition: opacity 0.4s ease, transform 0.4s ease;">
+        <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" stroke="#1a2b6b" stroke-width="1.5"/><path d="M10 9.5l5 2.5-5 2.5V9.5z" fill="#1a2b6b"/></svg>
+          <span style="font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 600; color: #1a2b6b; letter-spacing: -0.01em; text-align: center; white-space: nowrap;">watch live</span>
+        </a>
+        <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1a2b6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="12" y2="15"/></svg>
+          <span style="font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 600; color: #1a2b6b; letter-spacing: -0.01em; text-align: center; white-space: nowrap;">온라인 주보</span>
+        </a>
+        <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1a2b6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.686 2 6 4.686 6 8c0 4.5 6 13 6 13s6-8.5 6-13c0-3.314-2.686-6-6-6z"/><circle cx="12" cy="8" r="2.2" fill="#1a2b6b" stroke="none"/></svg>
+          <span style="font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 600; color: #1a2b6b; letter-spacing: -0.01em; text-align: center; white-space: nowrap;">예배시간/오시는길</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Section -->
+  <section style="background: #ffffff; padding: 30px 0 6rem;">
+    <div style="max-width: 1600px; margin: 0 auto; padding: 0 5%;">
+      <!-- Title -->
+      <div class="fade-up-element" style="text-align: right; margin-bottom: 3rem;">
+        <h2 style="font-family: var(--font-main); font-size: var(--fs-section); font-weight: 800; line-height: 0.9; letter-spacing: 0.03em; color: #0a0a0a; margin: 0;">
+          EVERYDAY<br />APPLICATION
+        </h2>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="app-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;">
+
+        <!-- NEW FAMILY -->
+        <div class="fade-up-element" style="text-decoration: none; transition-delay: 0ms;">
+          <a href="#" style="text-decoration: none;">
+            <div class="app-card-inner" style="background-image: url('/UserData/everyday/Layouts/everyday_Layout/images/dbe9d5eeb07e861d4ccfe6dd335be31a9f39595f.png'); background-size: 300%; background-position: 0% 0%;">
+              <div class="app-card-overlay"></div>
+              <span class="app-card-tag">NEW FAMILY</span>
+              <span class="app-card-title">새가족신청</span>
+              <span class="app-card-sub">신청하기 →</span>
+              <div class="app-card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- CELL GROUP -->
+        <div class="fade-up-element" style="text-decoration: none; transition-delay: 80ms;">
+          <a href="#" style="text-decoration: none;">
+            <div class="app-card-inner" style="background-image: url('/UserData/everyday/Layouts/everyday_Layout/images/dbe9d5eeb07e861d4ccfe6dd335be31a9f39595f.png'); background-size: 300%; background-position: 25% 30%;">
+              <div class="app-card-overlay"></div>
+              <span class="app-card-tag">CELL GROUP</span>
+              <span class="app-card-title">구역예배신청</span>
+              <span class="app-card-sub">신청하기 →</span>
+              <div class="app-card-icon">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z" /><line x1="4" y1="6" x2="20" y2="6" /><line x1="12" y1="10" x2="12" y2="18" /><line x1="9" y1="13" x2="15" y2="13" /></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="fade-up-element" style="text-decoration: none; transition-delay: 160ms;">
+          <a href="#" style="text-decoration: none;">
+            <div class="app-card-inner" style="background-image: url('/UserData/everyday/Layouts/everyday_Layout/images/dbe9d5eeb07e861d4ccfe6dd335be31a9f39595f.png'); background-size: 300%; background-position: 50% 60%;">
+              <div class="app-card-overlay"></div>
+              <span class="app-card-tag">EDUCATION</span>
+              <span class="app-card-title">교육부서신청</span>
+              <span class="app-card-sub">신청하기 →</span>
+              <div class="app-card-icon">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6C2 6 6 5 12 6V19C6 18 2 19 2 19V6z" /><path d="M22 6C22 6 18 5 12 6V19C18 18 22 19 22 19V6z" /><line x1="12" y1="6" x2="12" y2="19" /></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- MINISTRY -->
+        <div class="fade-up-element" style="text-decoration: none; transition-delay: 240ms;">
+          <a href="#" style="text-decoration: none;">
+            <div class="app-card-inner" style="background-image: url('/UserData/everyday/Layouts/everyday_Layout/images/dbe9d5eeb07e861d4ccfe6dd335be31a9f39595f.png'); background-size: 300%; background-position: 75% 40%;">
+              <div class="app-card-overlay"></div>
+              <span class="app-card-tag">MINISTRY</span>
+              <span class="app-card-title">사역부서신청</span>
+              <span class="app-card-sub">신청하기 →</span>
+              <div class="app-card-icon">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21" /><line x1="6" y1="8" x2="18" y2="8" /></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- INTERCESSION -->
+        <div class="fade-up-element" style="text-decoration: none; transition-delay: 320ms;">
+          <a href="#" style="text-decoration: none;">
+            <div class="app-card-inner" style="background-image: url('/UserData/everyday/Layouts/everyday_Layout/images/dbe9d5eeb07e861d4ccfe6dd335be31a9f39595f.png'); background-size: 300%; background-position: 100% 70%;">
+              <div class="app-card-overlay"></div>
+              <span class="app-card-tag">INTERCESSION</span>
+              <span class="app-card-title">중보기도신청</span>
+              <span class="app-card-sub">신청하기 →</span>
+              <div class="app-card-icon">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C12 21 3 15 3 9a4 4 0 0 1 8-1 1 1 0 0 0 2 0 4 4 0 0 1 8 1c0 6-9 12-9 12z" /></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sermon Section -->
+  <div class="sermon-scroll-wrapper" id="sermon-wrap" style="height: 400vh;" data-default-cursor="true">
+    <div style="position: sticky; top: 0; height: 100vh; background-color: #000;">
+      <!-- cards clip zone -->
+      <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; z-index: 10;" id="sermon-cards-container">
+        <!-- The cards will be dynamically translated by JS -->
+
+        <!-- Card 1 (Sunday) -->
+        <div class="sermon-card" id="sermon-card-0" style="position: absolute; inset: 0; z-index: 1; transform: translateY(0%); will-change: transform; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; background: #000000;">
+          <img src="/UserData/everyday/Layouts/everyday_Layout/images/dc9996b7692f3f864f9b8e2e9ba0fc0a5995cd15.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; z-index: 0;" />
+          <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.68); z-index: 1; pointer-events: none;"></div>
+
+          <div class="sermon-content-group" style="display: flex; flex-direction: column; align-items: center; gap: 3rem; width: 100%; position: relative; z-index: 2;">
+            <span style="font-family: var(--font-main); font-size: var(--fs-section); font-weight: 800; color: #ffffff; letter-spacing: 0.16em; text-align: center;">SERMON</span>
+
+            <div class="sermon-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; width: 100%; max-width: 1600px; padding: 0 5%;">
+              <div style="border-radius: 14px; overflow: hidden; aspect-ratio: 16/9; position: relative; background: #0a0a0a; box-shadow: 0 24px 64px rgba(0,0,0,0.55);">
+                <img src="/UserData/everyday/Layouts/everyday_Layout/images/4657b1b59f29c498d4b8441ec21374954ca7d998.png" alt="에브리데이 주일설교" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+              </div>
+
+              <div style="display: flex; gap: 2.5rem; align-items: center;">
+                <div style="flex: 1;">
+                  <p style="font-family: var(--font-main); font-size: 20px; color: rgba(255,255,255,0.55); margin: 0 0 0.75rem; font-weight: 400; letter-spacing: 0.01em;">에브리데이 주일설교</p>
+                  <h2 style="font-family: var(--font-main); font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 700; color: #ffffff; margin: 0 0 1.4rem; line-height: 1.15;">삼각형의삶을 살라</h2>
+                  <p style="font-family: var(--font-main); font-size: var(--fs-h3); color: rgba(255,255,255,0.75); margin: 0 0 0.3rem; font-weight: 600;">김지찬 교수</p>
+                  <p style="font-family: var(--font-main); font-size: var(--fs-p2); color: rgba(255,255,255,0.42); margin: 0; letter-spacing: 0.04em;">2026.03.08</p>
+
+                  <div style="margin-top: 2rem;">
+                    <button class="sermon-play-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12,5 19,12 12,19" /></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="sermon-pagination">
+                  <div class="sermon-pag-item" data-target="0">
+                    <div class="sermon-pag-dot is-active"></div>
+                    <span class="sermon-pag-label is-active">주일설교</span>
+                  </div>
+                  <div class="sermon-pag-item" data-target="1">
+                    <div class="sermon-pag-dot"></div>
+                    <span class="sermon-pag-label">수요기도회</span>
+                  </div>
+                  <div class="sermon-pag-item" data-target="2">
+                    <div class="sermon-pag-dot"></div>
+                    <span class="sermon-pag-label">새벽기도회</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 (Wednesday) -->
+        <div class="sermon-card" id="sermon-card-1" style="position: absolute; inset: 0; z-index: 2; transform: translateY(100%); will-change: transform; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; background: #000000;">
+          <img src="/UserData/everyday/Layouts/everyday_Layout/images/dc9996b7692f3f864f9b8e2e9ba0fc0a5995cd15.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; z-index: 0;" />
+          <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.68); z-index: 1; pointer-events: none;"></div>
+
+          <div class="sermon-content-group" style="display: flex; flex-direction: column; align-items: center; gap: 3rem; width: 100%; position: relative; z-index: 2;">
+            <span style="font-family: var(--font-main); font-size: var(--fs-section); font-weight: 800; color: #ffffff; letter-spacing: 0.16em; text-align: center;">SERMON</span>
+
+            <div class="sermon-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; width: 100%; max-width: 1600px; padding: 0 5%;">
+              <div style="border-radius: 14px; overflow: hidden; aspect-ratio: 16/9; position: relative; background: #0a0a0a; box-shadow: 0 24px 64px rgba(0,0,0,0.55);">
+                <img src="/UserData/everyday/Layouts/everyday_Layout/images/c298236c01a9bd75ef077e6cc0e38ba2f1f684f0.png" alt="에브리데이 수요기도회" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+              </div>
+
+              <div style="display: flex; gap: 2.5rem; align-items: center;">
+                <div style="flex: 1;">
+                  <p style="font-family: var(--font-main); font-size: 20px; color: rgba(255,255,255,0.55); margin: 0 0 0.75rem; font-weight: 400; letter-spacing: 0.01em;">에브리데이 수요기도회</p>
+                  <h2 style="font-family: var(--font-main); font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 700; color: #ffffff; margin: 0 0 1.4rem; line-height: 1.15;">신앙 경험과 성경</h2>
+                  <p style="font-family: var(--font-main); font-size: var(--fs-h3); color: rgba(255,255,255,0.75); margin: 0 0 0.3rem; font-weight: 600;">손창민 담임목사</p>
+                  <p style="font-family: var(--font-main); font-size: var(--fs-p2); color: rgba(255,255,255,0.42); margin: 0; letter-spacing: 0.04em;">2026.03.08</p>
+
+                  <div style="margin-top: 2rem;">
+                    <button class="sermon-play-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12,5 19,12 12,19" /></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="sermon-pagination">
+                  <div class="sermon-pag-item" data-target="0">
+                    <div class="sermon-pag-dot"></div>
+                    <span class="sermon-pag-label">주일설교</span>
+                  </div>
+                  <div class="sermon-pag-item" data-target="1">
+                    <div class="sermon-pag-dot is-active"></div>
+                    <span class="sermon-pag-label is-active">수요기도회</span>
+                  </div>
+                  <div class="sermon-pag-item" data-target="2">
+                    <div class="sermon-pag-dot"></div>
+                    <span class="sermon-pag-label">새벽기도회</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 (Dawn) -->
+        <div class="sermon-card" id="sermon-card-2" style="position: absolute; inset: 0; z-index: 3; transform: translateY(100%); will-change: transform; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; background: #000000;">
+          <img src="/UserData/everyday/Layouts/everyday_Layout/images/dc9996b7692f3f864f9b8e2e9ba0fc0a5995cd15.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; z-index: 0;" />
+          <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.68); z-index: 1; pointer-events: none;"></div>
+
+          <div class="sermon-content-group" style="display: flex; flex-direction: column; align-items: center; gap: 3rem; width: 100%; position: relative; z-index: 2;">
+            <span style="font-family: var(--font-main); font-size: var(--fs-section); font-weight: 800; color: #ffffff; letter-spacing: 0.16em; text-align: center;">SERMON</span>
+
+            <div class="sermon-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; width: 100%; max-width: 1600px; padding: 0 5%;">
+              <div style="border-radius: 14px; overflow: hidden; aspect-ratio: 16/9; position: relative; background: #0a0a0a; box-shadow: 0 24px 64px rgba(0,0,0,0.55);">
+                <img src="/UserData/everyday/Layouts/everyday_Layout/images/7fd47b88ba2a3f4ee7005abb51367a3501c2f6df.png" alt="에브리데이 새벽기도회" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+              </div>
+
+              <div style="display: flex; gap: 2.5rem; align-items: center;">
+                <div style="flex: 1;">
+                  <p style="font-family: var(--font-main); font-size: 20px; color: rgba(255,255,255,0.55); margin: 0 0 0.75rem; font-weight: 400; letter-spacing: 0.01em;">에브리데이 새벽기도회</p>
+                  <h2 style="font-family: var(--font-main); font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 700; color: #ffffff; margin: 0 0 1.4rem; line-height: 1.15;">새벽기도회</h2>
+                  <p style="font-family: var(--font-main); font-size: var(--fs-h3); color: rgba(255,255,255,0.75); margin: 0 0 0.3rem; font-weight: 600;">Church Everyday</p>
+                  <p style="font-family: var(--font-main); font-size: var(--fs-p2); color: rgba(255,255,255,0.42); margin: 0; letter-spacing: 0.04em;">2026.03.08</p>
+
+                  <div style="margin-top: 2rem;">
+                    <button class="sermon-play-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12,5 19,12 12,19" /></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="sermon-pagination">
+                  <div class="sermon-pag-item" data-target="0">
+                    <div class="sermon-pag-dot"></div>
+                    <span class="sermon-pag-label">주일설교</span>
+                  </div>
+                  <div class="sermon-pag-item" data-target="1">
+                    <div class="sermon-pag-dot"></div>
+                    <span class="sermon-pag-label">수요기도회</span>
+                  </div>
+                  <div class="sermon-pag-item" data-target="2">
+                    <div class="sermon-pag-dot is-active"></div>
+                    <span class="sermon-pag-label is-active">새벽기도회</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- scroll hint -->
+      <div id="sermon-hint" style="position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 25; opacity: 1; transition: opacity 0.3s; pointer-events: none;">
+        <span style="font-family: var(--font-main); font-size: 0.5rem; letter-spacing: 0.24em; color: rgba(255,255,255,0.38); font-weight: 700;">SCROLL</span>
+        <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
+          <path d="M7 0 L7 16 M1 11 L7 18 L13 11" stroke="rgba(255,255,255,0.3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Media Notice Section -->
+  <section style="background: #ffffff; padding: 5.5rem 0 5rem; overflow: hidden; position: relative;" data-default-cursor="true">
+
+    <!-- Header -->
+    <div class="fade-up-element" style="text-align: center; margin-bottom: 3rem; max-width: 1600px; margin: 0 auto 3rem;">
+      <h2 style="font-family: var(--font-main); font-size: var(--fs-section); font-weight: 800; color: #111111; letter-spacing: 0.06em; margin: 0;">
+        MEDIA NOTICE
+      </h2>
+    </div>
+
+    <!-- Carousel wrapper -->
+    <div class="fade-up-element" style="transition-delay: 120ms;">
+      <div class="media-carousel-scale" style="position: relative;">
+
+        <!-- Track (draggable area) -->
+        <div id="media-track" style="position: relative; width: 100%; height: 533px; cursor: grab; user-select: none; touch-action: pan-y;">
+          <!-- Cards will be injected/managed by JS, but we place one statically for structural reference if needed. In JS we will build the 7 cards. -->
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Left arrow -->
+    <button aria-label="Previous" class="media-arrow" id="media-prev" style="position: absolute; left: 3.5%; top: calc(5.5rem + 314.5px); z-index: 100; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.88); border: 1px solid rgba(0,0,0,0.08); backdrop-filter: blur(8px); box-shadow: 0 2px 14px rgba(0,0,0,0.14); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 1; transition: opacity 0.2s, transform 0.15s; padding: 0;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15,18 9,12 15,6" />
+      </svg>
+    </button>
+
+    <!-- Right arrow -->
+    <button aria-label="Next" class="media-arrow" id="media-next" style="position: absolute; right: 3.5%; top: calc(5.5rem + 314.5px); z-index: 100; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.88); border: 1px solid rgba(0,0,0,0.08); backdrop-filter: blur(8px); box-shadow: 0 2px 14px rgba(0,0,0,0.14); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 1; transition: opacity 0.2s, transform 0.15s; padding: 0;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9,18 15,12 9,6" />
+      </svg>
+    </button>
+
+    <!-- Active card caption -->
+    <div class="fade-up-element" style="transition-delay: 200ms; text-align: center; min-height: 54px; max-width: 1600px; margin: 0 auto;">
+      <p id="media-caption" style="font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #1a1a1a; margin: 0 0 0.4rem;">
+        에브리데이 창립 30주년 감사예배
+      </p>
+    </div>
+
+    <!-- Pill dot pagination -->
+    <div class="fade-up-element" id="media-pagination" style="transition-delay: 240ms; display: flex; justify-content: center; gap: 6px; max-width: 1600px; margin: 1.5rem auto 0;">
+      <!-- Dots managed by JS -->
+    </div>
+
+    <!-- VIEW ALL -->
+    <div class="fade-up-element" style="transition-delay: 260ms; text-align: center; max-width: 1600px; margin: 3rem auto 0;">
+      <a href="#" class="media-view-all">
+        VIEW ALL
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12,5 19,12 12,19" />
+        </svg>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- Next Generation Section -->
+  <div id="nextgen-wrap" style="height: calc(100vh + 3000px);" data-default-cursor="true">
+    <!-- sticky container -->
+    <div class="nextgen-sticky" style="position: sticky; top: 0; height: 100vh; background: #141414; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 5.5rem; padding-bottom: 2rem;">
+
+      <!-- Header -->
+      <div class="nextgen-header" style="text-align: center; margin-bottom: 3rem; flex-shrink: 0;">
+        <h2 style="font-family: var(--font-main); font-size: var(--fs-section); font-weight: 800; color: #ffffff; letter-spacing: 0.03em; margin: 0;">
+          NEXT GENERATION
+        </h2>
+      </div>
+
+      <!-- Horizontal track -->
+      <div style="overflow: hidden; flex-shrink: 0;">
+        <div class="nextgen-track" id="nextgen-track" style="display: flex; align-items: flex-start; gap: 64px; padding: 0 8%; width: max-content; height: 746px; will-change: transform;">
+
+          <!-- Card 1 -->
+          <div class="nextgen-card-wrap" style="flex-shrink: 0; width: 480px; margin-top: 0;">
+            <div class="nextgen-card" style="width: 480px; height: 270px; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative;">
+              <img src="https://images.unsplash.com/photo-1768657890007-4f555034dca3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="아가방" class="nextgen-img" />
+              <div class="nextgen-hover-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="rgba(255,255,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding-left: 0.1rem; display: flex; align-items: baseline; gap: 0.5rem;">
+              <span style="display: block; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;">아가방</span>
+              <span style="display: block; font-family: var(--font-main); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; white-space: nowrap;">Infant</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="nextgen-card-wrap" style="flex-shrink: 0; width: 480px; margin-top: 170px;">
+            <div class="nextgen-card" style="width: 480px; height: 270px; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative;">
+              <img src="https://images.unsplash.com/photo-1637667798459-0c3276ca3033?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYWJ5JTIwdG95cyUyMGNvbG9yZnVsJTIwYmxvY2tzJTIwbm8lMjBwZW9wbGV8ZW58MXx8fHwxNzczMzc1MDY5fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="영아부" class="nextgen-img" />
+              <div class="nextgen-hover-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="rgba(255,255,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding-left: 0.1rem; display: flex; align-items: baseline; gap: 0.5rem;">
+              <span style="display: block; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;">영아부</span>
+              <span style="display: block; font-family: var(--font-main); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; white-space: nowrap;">Toddler</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="nextgen-card-wrap" style="flex-shrink: 0; width: 480px; margin-top: 60px;">
+            <div class="nextgen-card" style="width: 480px; height: 270px; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative;">
+              <img src="https://images.unsplash.com/photo-1766918780916-228d10b071be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0b2RkbGVyJTIwdG95cyUyMHBhc3RlbCUyMG51cnNlcnklMjBubyUyMHBlb3BsZXxlbnwxfHx8fDE3NzMzNzUwNzB8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="유아부" class="nextgen-img" />
+              <div class="nextgen-hover-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="rgba(255,255,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding-left: 0.1rem; display: flex; align-items: baseline; gap: 0.5rem;">
+              <span style="display: block; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;">유아부</span>
+              <span style="display: block; font-family: var(--font-main); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; white-space: nowrap;">Preschool</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="nextgen-card-wrap" style="flex-shrink: 0; width: 480px; margin-top: 0;">
+            <div class="nextgen-card" style="width: 480px; height: 270px; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative;">
+              <img src="https://images.unsplash.com/photo-1624623327915-f15709381438?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="유치부" class="nextgen-img" />
+              <div class="nextgen-hover-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="rgba(255,255,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding-left: 0.1rem; display: flex; align-items: baseline; gap: 0.5rem;">
+              <span style="display: block; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;">유치부</span>
+              <span style="display: block; font-family: var(--font-main); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; white-space: nowrap;">Kindergarten</span>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="nextgen-card-wrap" style="flex-shrink: 0; width: 480px; margin-top: 170px;">
+            <div class="nextgen-card" style="width: 480px; height: 270px; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative;">
+              <img src="https://images.unsplash.com/photo-1765671852816-bc894199c87e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="KIDZ1" class="nextgen-img" />
+              <div class="nextgen-hover-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="rgba(255,255,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding-left: 0.1rem; display: flex; align-items: baseline; gap: 0.5rem;">
+              <span style="display: block; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;">KIDZ1</span>
+              <span style="display: block; font-family: var(--font-main); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; white-space: nowrap;">1st–3rd Grade</span>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="nextgen-card-wrap" style="flex-shrink: 0; width: 480px; margin-top: 60px;">
+            <div class="nextgen-card" style="width: 480px; height: 270px; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative;">
+              <img src="https://images.unsplash.com/photo-1564429097439-e400382dc893?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="KIDZ2" class="nextgen-img" />
+              <div class="nextgen-hover-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="rgba(255,255,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding-left: 0.1rem; display: flex; align-items: baseline; gap: 0.5rem;">
+              <span style="display: block; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;">KIDZ2</span>
+              <span style="display: block; font-family: var(--font-main); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; white-space: nowrap;">4th–6th Grade</span>
+            </div>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="nextgen-card-wrap" style="flex-shrink: 0; width: 480px; margin-top: 0;">
+            <div class="nextgen-card" style="width: 480px; height: 270px; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative;">
+              <img src="https://images.unsplash.com/photo-1672867138294-8aa5591041de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="Awana" class="nextgen-img" />
+              <div class="nextgen-hover-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="rgba(255,255,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding-left: 0.1rem; display: flex; align-items: baseline; gap: 0.5rem;">
+              <span style="display: block; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;">Awana</span>
+              <span style="display: block; font-family: var(--font-main); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; white-space: nowrap;">Bible Program</span>
+            </div>
+          </div>
+
+          <!-- Card 8 -->
+          <div class="nextgen-card-wrap" style="flex-shrink: 0; width: 480px; margin-top: 170px;">
+            <div class="nextgen-card" style="width: 480px; height: 270px; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative;">
+              <img src="https://images.unsplash.com/photo-1610070835951-156b6921281d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="ROOTS" class="nextgen-img" />
+              <div class="nextgen-hover-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="rgba(255,255,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding-left: 0.1rem; display: flex; align-items: baseline; gap: 0.5rem;">
+              <span style="display: block; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;">ROOTS</span>
+              <span style="display: block; font-family: var(--font-main); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; white-space: nowrap;">Youth Group</span>
+            </div>
+          </div>
+
+          <!-- Card 9 -->
+          <div class="nextgen-card-wrap" style="flex-shrink: 0; width: 480px; margin-top: 60px;">
+            <div class="nextgen-card" style="width: 480px; height: 270px; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative;">
+              <img src="https://images.unsplash.com/photo-1711993429293-5f2abb9fd250?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="CEYA" class="nextgen-img" />
+              <div class="nextgen-hover-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="rgba(255,255,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding-left: 0.1rem; display: flex; align-items: baseline; gap: 0.5rem;">
+              <span style="display: block; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;">CEYA</span>
+              <span style="display: block; font-family: var(--font-main); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; white-space: nowrap;">한어청년부</span>
+            </div>
+          </div>
+
+          <!-- Card 10 -->
+          <div class="nextgen-card-wrap" style="flex-shrink: 0; width: 480px; margin-top: 0;">
+            <div class="nextgen-card" style="width: 480px; height: 270px; border-radius: 10px; overflow: hidden; cursor: pointer; position: relative;">
+              <img src="https://images.unsplash.com/photo-1750284743584-10142975ecd9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="KARDIA" class="nextgen-img" />
+              <div class="nextgen-hover-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="rgba(255,255,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div style="margin-top: 0.85rem; padding-left: 0.1rem; display: flex; align-items: baseline; gap: 0.5rem;">
+              <span style="display: block; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;">KARDIA</span>
+              <span style="display: block; font-family: var(--font-main); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; white-space: nowrap;">영어청년부</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="nextgen-progress" style="padding: 0 8%; margin-top: 2rem; flex-shrink: 0;">
+        <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.15); border-radius: 1px; overflow: hidden; position: relative;">
+          <div id="nextgen-progress-bar" style="position: absolute; top: 0; left: 0%; width: 30%; height: 100%; background: #ffffff; border-radius: 1px; transition: left 0.08s linear;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- New Family Section -->
+  <div class="newfamily-scroll-wrapper" id="newfamily-wrap" style="height: 200vh; position: relative;" data-default-cursor="true">
+    <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; background: #ffffff;">
+
+      <!-- Image container -->
+      <div id="newfamily-img-wrap" style="position: absolute; left: 16%; top: 42vh; width: 68%; height: 22vh; border-radius: 10px; overflow: hidden; z-index: 0;">
+        <img src="https://images.unsplash.com/photo-1763588122512-d368f0bf8dec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1800" alt="새가족 환영" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block;" />
+        <div id="newfamily-scrim" style="position: absolute; inset: 0; background: rgba(0,0,0,0); pointer-events: none;"></div>
+      </div>
+
+      <!-- Text block -->
+      <div class="newfamily-text" id="newfamily-text" style="position: absolute; top: 8%; left: 0; right: 0; text-align: center; z-index: 2; padding: 0 24px;">
+        <h2 id="newfamily-h2" style="font-family: var(--font-main); font-size: var(--fs-section); font-weight: 800; color: rgb(0,0,0); letter-spacing: 0.03em; margin: 0 0 1.2rem; text-shadow: none;">
+          NEW FAMILY
+        </h2>
+        <p id="newfamily-p" style="font-family: var(--font-main); font-size: var(--fs-p1); color: rgb(0,0,0); line-height: 1.85; margin: 0; text-shadow: none;">
+          우리의 사역과 하나님의 역사가 만나는 은혜의 현장<br />
+          신앙의 다음 단계로 나갈 준비가 되셨습니까?<br />
+          저희가 도와드리겠습니다.
+        </p>
+
+        <!-- CTA -->
+        <div id="newfamily-cta" style="margin-top: 2.2rem; opacity: 0; transform: translateY(16px); pointer-events: none;">
+          <a href="#" style="display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-main); font-size: var(--fs-p1); font-weight: 600; color: #ffffff; text-decoration: none; letter-spacing: 0.01em; padding-bottom: 4px; border-bottom: 1.5px solid rgba(255,255,255,0.55);">
+            새가족 신청 바로가기
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12,5 19,12 12,19" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Below Fold / Footer -->
+  <div class="w-full">
+    <!-- Footer -->
+    <footer style="background: #060606; padding: 5rem 2.5rem 3rem;">
+      <div class="footer-inner" style="max-width: 1600px; margin: 0 auto; display: flex; flex-direction: row; justify-content: space-between; gap: 3rem;">
+
+        <!-- Brand + SNS -->
+        <div class="fade-up-element" style="transition-delay: 0ms;">
+          <div style="font-family: var(--font-main); font-size: 2rem; letter-spacing: 0.12em; color: #ffffff;">
+            EVERYDAY CHURCH
+          </div>
+          <p style="font-family: var(--font-main); font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; margin-top: 0.5rem;">
+            Faith for Everyday Life
+          </p>
+
+          <div style="display: flex; gap: 0.75rem; margin-top: 1.8rem;">
+            <a href="#" aria-label="Instagram" class="footer-sns-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube" class="footer-sns-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="footer-sns-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="KakaoTalk" class="footer-sns-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="10" ry="8"/><path d="M8 13.5 L6.5 17 L10.5 14.5" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="fade-up-element footer-links-wrap" style="transition-delay: 100ms; display: flex; gap: 4rem;">
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <a href="#" class="footer-link">ABOUT</a>
+            <a href="#" class="footer-link">MEDIA</a>
+            <a href="#" class="footer-link">DISCIPLESHIP</a>
+            <a href="#" class="footer-link">MISSION</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <a href="#" class="footer-link">GIVE</a>
+            <a href="#" class="footer-link">CONNECT</a>
+            <a href="#" class="footer-link">WATCH LIVE</a>
+            <a href="#" class="footer-link">LOGIN</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up-element" style="transition-delay: 180ms;">
+        <div style="max-width: 1600px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08);">
+          <p style="font-family: var(--font-main); font-size: 0.6rem; color: rgba(255,255,255,0.2); letter-spacing: 0.1em;">
+            © 2026 EVERYDAY CHURCH. ALL RIGHTS RESERVED.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+</div>
+
+<script src="@jsFile"></script>
